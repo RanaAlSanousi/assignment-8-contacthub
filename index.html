@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="app-navbar">
+      <div class="page-container d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <div class="logo-icon"><i class="fas fa-address-book"></i></div>
+          <div>
+            <h1 class="logo-title">Contact<span>Hub</span></h1>
+            <p class="logo-tagline d-none d-lg-block">Smart Contact Manager</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+          <button class="btn-gradient" id="addContactBtn" data-bs-toggle="modal" data-bs-target="#contactModal">
+            <i class="fas fa-plus"></i> Add<span class="d-none d-lg-inline"> Contact</span>
+          </button>
+          <i class="fas fa-bell nav-icon d-none d-lg-inline"></i>
+          <i class="fas fa-cog nav-icon d-none d-lg-inline"></i>
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="profile-pic" />
+        </div>
+      </div>
+    </nav>
+
+    <main class="page-container">
+      <!-- Stats -->
+      <div class="row g-4 stats">
+        <div class="col-sm-6 col-lg-4">
+          <div class="stat-card">
+            <div class="stat-icon grad-blue"><i class="fas fa-users"></i></div>
+            <div>
+              <p class="stat-label">Total</p>
+              <p class="stat-value" id="totalContacts">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="stat-card">
+            <div class="stat-icon grad-orange"><i class="fas fa-star"></i></div>
+            <div>
+              <p class="stat-label">Favorites</p>
+              <p class="stat-value" id="favoritesCount">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="stat-card">
+            <div class="stat-icon grad-red"><i class="fas fa-heart-pulse"></i></div>
+            <div>
+              <p class="stat-label">Emergency</p>
+              <p class="stat-value" id="emergencyCount">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- All Contacts -->
+      <section class="contacts-section">
+        <h2 class="section-title">All Contacts</h2>
+        <p class="section-subtitle">Manage and organize your <span id="contactsCount">0</span> contacts</p>
+
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search by name, phone, or email..." />
+        </div>
+
+        <div class="row g-4" id="rowData"></div>
+      </section>
+
+      <!-- Favorites -->
+      <section class="side-panel favorites-panel">
+        <div class="panel-header">
+          <div class="panel-icon grad-orange"><i class="fas fa-star"></i></div>
+          <div>
+            <h3>Favorites</h3>
+            <p>Quick access</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="row g-3" id="favoritesList"></div>
+        </div>
+      </section>
+
+      <!-- Emergency -->
+      <section class="side-panel emergency-panel">
+        <div class="panel-header">
+          <div class="panel-icon grad-red"><i class="fas fa-heart-pulse"></i></div>
+          <div>
+            <h3>Emergency</h3>
+            <p>Urgent contacts</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="row g-3" id="emergencyList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Add / Edit Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle">Add New Contact</h5>
+            <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close">
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="photo-section">
+              <div class="photo-preview" id="photoPreview"><i class="fas fa-user"></i></div>
+              <label for="photoInput" class="btn-light-gray"><i class="fas fa-camera"></i> Change Photo</label>
+              <input type="file" id="photoInput" accept="image/*" hidden />
+            </div>
+
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="required">*</span></label>
+              <input type="text" class="form-control" id="fullName" placeholder="Enter full name" />
+              <div class="invalid-feedback">Name should contain only letters and spaces (2-50 characters)</div>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number <span class="required">*</span></label>
+              <input type="tel" class="form-control" id="phoneNumber" placeholder="e.g., 01012345678" />
+              <div class="invalid-feedback">Please enter a valid Egyptian phone number (e.g. 01012345678 or +201012345678)</div>
+            </div>
+
+            <div class="form-group">
+              <label for="emailAddress">Email Address</label>
+              <input type="text" class="form-control" id="emailAddress" placeholder="name@example.com" />
+              <div class="invalid-feedback">Please enter a valid email address (e.g. name@example.com)</div>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input type="text" class="form-control" id="address" placeholder="Enter address" />
+            </div>
+
+            <div class="form-group">
+              <label for="group">Group</label>
+              <select class="form-select" id="group">
+                <option value="">Select a group</option>
+                <option value="family">Family</option>
+                <option value="friends">Friends</option>
+                <option value="work">Work</option>
+                <option value="school">School</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea class="form-control" id="notes" rows="3" placeholder="Add notes about this contact..."></textarea>
+            </div>
+
+            <div class="d-flex gap-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="isFavorite" />
+                <label class="form-check-label" for="isFavorite"><i class="fas fa-star text-warning"></i> Favorite</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="isEmergency" />
+                <label class="form-check-label" for="isEmergency"><i class="fas fa-heart-pulse text-danger"></i> Emergency</label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-cancel" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn-gradient" id="saveContactBtn"><i class="fas fa-check"></i> Save Contact</button>
+            <button type="button" class="btn-gradient d-none" id="updateContactBtn"><i class="fas fa-check"></i> Update Contact</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
